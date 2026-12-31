@@ -9,14 +9,16 @@ import java.lang.annotation.Target;
  * Marks a property as holding sensitive data, such as personal or payment details.
  * <p>
  * Ebean masks the values of a sensitive property in the SQL bind log and in the bind values of
- * a slow query event. Text of up to four characters is logged as asterisks only, one for each
+ * a slow query event. Text of up to three characters is logged as asterisks only, one for each
  * character. Longer text shows its first and last character with one asterisk for each
- * character in between, so {@code 123-45-6789} is logged as {@code 1*********9}. Any other
- * value, such as a number, a date, a Boolean, an enum or a JSON document, is logged as
- * {@code ****}. Insert and update statements log {@code <property>=<masked value>}, and query
- * expressions that compare a value with the property log the masked value. A search such as
- * {@code startsWith} logs the masked value with its wildcards, and a raw {@code like} pattern is
- * logged as {@code ****}, because its wildcards cannot be told apart from the value.
+ * character in between, so {@code 123-45-6789} is logged as {@code 1*********9}. Text of four
+ * characters therefore shows two of them, as in {@code 1**4}, so this mask does not suit a short
+ * secret such as a PIN. Any other value, such as a number, a date, a Boolean, an enum or a JSON
+ * document, is logged as {@code ****}. Insert and update statements log
+ * {@code <property>=<masked value>}, and query expressions that compare a value with the
+ * property log the masked value. A search such as {@code startsWith} logs the masked value with
+ * its wildcards, and a raw {@code like} pattern is logged as {@code ****}, because its wildcards
+ * cannot be told apart from the value.
  * <p>
  * The value itself is bound and stored unchanged, so use {@link Encrypted} as well when it must
  * also be encrypted.
